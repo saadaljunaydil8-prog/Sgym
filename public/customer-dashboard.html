@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard - Sgym</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>Sgym</span>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">Loading...</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+                <a href="#subscription" class="nav-item">
+                    <i class="fas fa-crown"></i>
+                    My Subscription
+                </a>
+                <a href="#upgrade" class="nav-item">
+                    <i class="fas fa-arrow-up"></i>
+                    Upgrade Plan
+                </a>
+                <a href="#profile" class="nav-item">
+                    <i class="fas fa-user-edit"></i>
+                    Profile
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>Welcome to Your Sgym Dashboard</h1>
+                <div class="header-actions">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationCount">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card subscription-status">
+                        <div class="card-header">
+                            <h3>Subscription Status</h3>
+                            <i class="fas fa-crown card-icon"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="status-info">
+                                <div class="plan-name" id="planName">Loading...</div>
+                                <div class="days-remaining" id="daysRemaining">Loading...</div>
+                                <div class="expiry-date" id="expiryDate">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card quick-stats">
+                        <div class="card-header">
+                            <h3>Your Stats</h3>
+                            <i class="fas fa-chart-line card-icon"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="userAge">-</div>
+                                    <div class="stat-label">Age</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="userHeight">-</div>
+                                    <div class="stat-label">Height (cm)</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="userWeight">-</div>
+                                    <div class="stat-label">Weight (kg)</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="userBMI">-</div>
+                                    <div class="stat-label">BMI</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card recent-activity">
+                        <div class="card-header">
+                            <h3>Recent Activity</h3>
+                            <i class="fas fa-history card-icon"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <i class="fas fa-user-plus"></i>
+                                    <div class="activity-content">
+                                        <div class="activity-text">Joined Sgym</div>
+                                        <div class="activity-date" id="joinDate">Loading...</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <i class="fas fa-crown"></i>
+                                    <div class="activity-content">
+                                        <div class="activity-text">Subscription activated</div>
+                                        <div class="activity-date" id="subscriptionDate">Loading...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subscription Section -->
+            <section id="subscription" class="content-section">
+                <div class="section-header">
+                    <h2>My Subscription</h2>
+                    <p>Manage your current membership plan</p>
+                </div>
+                
+                <div class="subscription-details-card">
+                    <div class="subscription-header">
+                        <div class="plan-info">
+                            <h3 id="currentPlan">Loading...</h3>
+                            <div class="plan-price" id="currentPrice">Loading...</div>
+                        </div>
+                        <div class="plan-status" id="planStatus">
+                            <span class="status-badge active">Active</span>
+                        </div>
+                    </div>
+                    
+                    <div class="subscription-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Subscription Started</div>
+                                <div class="timeline-date" id="startDate">Loading...</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon current">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Days Remaining</div>
+                                <div class="timeline-date" id="remainingDays">Loading...</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-flag-checkered"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Expires On</div>
+                                <div class="timeline-date" id="endDate">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upgrade Section -->
+            <section id="upgrade" class="content-section">
+                <div class="section-header">
+                    <h2>Upgrade Your Plan</h2>
+                    <p>Choose a better plan to unlock more benefits</p>
+                </div>
+                
+                <div class="upgrade-options">
+                    <div class="upgrade-card">
+                        <input type="radio" id="upgrade-1-month" name="upgrade_plan" value="1-month">
+                        <label for="upgrade-1-month" class="upgrade-label">
+                            <div class="plan-header">
+                                <h3>Basic Plan</h3>
+                                <div class="price">$250</div>
+                            </div>
+                            <div class="plan-features">
+                                <ul>
+                                    <li><i class="fas fa-check"></i> 1 Month Access</li>
+                                    <li><i class="fas fa-check"></i> Gym Equipment</li>
+                                    <li><i class="fas fa-check"></i> Locker Room</li>
+                                </ul>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="upgrade-card popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <input type="radio" id="upgrade-3-months" name="upgrade_plan" value="3-months">
+                        <label for="upgrade-3-months" class="upgrade-label">
+                            <div class="plan-header">
+                                <h3>Standard Plan</h3>
+                                <div class="price">$700</div>
+                            </div>
+                            <div class="plan-features">
+                                <ul>
+                                    <li><i class="fas fa-check"></i> 3 Months Access</li>
+                                    <li><i class="fas fa-check"></i> All Basic Features</li>
+                                    <li><i class="fas fa-check"></i> Group Classes</li>
+                                    <li><i class="fas fa-check"></i> Personal Training</li>
+                                </ul>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="upgrade-card">
+                        <input type="radio" id="upgrade-1-year" name="upgrade_plan" value="1-year">
+                        <label for="upgrade-1-year" class="upgrade-label">
+                            <div class="plan-header">
+                                <h3>Premium Plan</h3>
+                                <div class="price">$1200</div>
+                            </div>
+                            <div class="plan-features">
+                                <ul>
+                                    <li><i class="fas fa-check"></i> 1 Year Access</li>
+                                    <li><i class="fas fa-check"></i> All Standard Features</li>
+                                    <li><i class="fas fa-check"></i> Premium Equipment</li>
+                                    <li><i class="fas fa-check"></i> Monthly PT Sessions</li>
+                                    <li><i class="fas fa-check"></i> Guest Passes</li>
+                                </ul>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="upgrade-actions">
+                    <button onclick="upgradeSubscription()" class="upgrade-btn">
+                        <i class="fas fa-arrow-up"></i>
+                        Upgrade Now
+                    </button>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="content-section">
+                <div class="section-header">
+                    <h2>My Profile</h2>
+                    <p>View and manage your personal information</p>
+                </div>
+                
+                <div class="profile-card">
+                    <div class="profile-info">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h3 id="profileName">Loading...</h3>
+                            <p id="profileEmail">Loading...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <div class="stat-label">Age</div>
+                            <div class="stat-value" id="profileAge">-</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="stat-label">Gender</div>
+                            <div class="stat-value" id="profileGender">-</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="stat-label">Height</div>
+                            <div class="stat-value" id="profileHeight">-</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="stat-label">Weight</div>
+                            <div class="stat-value" id="profileWeight">-</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="stat-label">Member Since</div>
+                            <div class="stat-value" id="profileJoinDate">-</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="upgradeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-check-circle"></i>
+                <h3>Upgrade Successful!</h3>
+            </div>
+            <div class="modal-body">
+                <p id="upgradeMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeUpgradeModal()" class="modal-btn">
+                    <i class="fas fa-thumbs-up"></i>
+                    Great!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="customer-dashboard.js"></script>
+</body>
+</html>
+
+

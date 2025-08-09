@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sgym - Premium Fitness Center</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>Sgym</span>
+            </div>
+            <nav class="nav">
+                <a href="#home">Home</a>
+                <a href="#registration">Join Now</a>
+                <a href="#portals">Member Login</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Sgym</h1>
+            <p>Your Premier Fitness Destination - Transform Your Body, Elevate Your Life</p>
+            <div class="hero-buttons">
+                <button class="cta-btn primary" onclick="scrollToSection('registration')">
+                    <i class="fas fa-rocket"></i>
+                    Join Sgym Today
+                </button>
+                <button class="cta-btn secondary" onclick="scrollToSection('portals')">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Member Login
+                </button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-dumbbell hero-icon"></i>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="registration" class="registration-section">
+        <div class="container">
+            <h2>Join Sgym Family</h2>
+            <p class="section-subtitle">Start your fitness journey with us today</p>
+            
+            <div class="registration-container">
+                <form id="registrationForm" class="registration-form">
+                    <div class="form-group">
+                        <label for="name">
+                            <i class="fas fa-user"></i>
+                            Full Name
+                        </label>
+                        <input type="text" id="name" name="name" required>
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input type="password" id="password" name="password" required minlength="6">
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">
+                                <i class="fas fa-calendar-alt"></i>
+                                Age
+                            </label>
+                            <input type="number" id="age" name="age" min="16" max="80" required>
+                            <span class="error-message" id="ageError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">
+                                <i class="fas fa-venus-mars"></i>
+                                Gender
+                            </label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="error-message" id="genderError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="height">
+                                <i class="fas fa-ruler-vertical"></i>
+                                Height (cm)
+                            </label>
+                            <input type="number" id="height" name="height" min="100" max="250" step="0.1" required>
+                            <span class="error-message" id="heightError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="weight">
+                                <i class="fas fa-weight"></i>
+                                Weight (kg)
+                            </label>
+                            <input type="number" id="weight" name="weight" min="30" max="300" step="0.1" required>
+                            <span class="error-message" id="weightError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-crown"></i>
+                            Choose Your Membership Plan
+                        </label>
+                        <div class="subscription-options">
+                            <div class="subscription-card">
+                                <input type="radio" id="1-month" name="subscription_type" value="1-month" required>
+                                <label for="1-month" class="subscription-label">
+                                    <div class="plan-header">
+                                        <h3>Basic Plan</h3>
+                                        <div class="price">$250</div>
+                                    </div>
+                                    <div class="plan-details">
+                                        <p>1 Month Access</p>
+                                        <ul>
+                                            <li><i class="fas fa-check"></i> Gym Access</li>
+                                            <li><i class="fas fa-check"></i> Basic Equipment</li>
+                                            <li><i class="fas fa-check"></i> Locker Room</li>
+                                        </ul>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="subscription-card popular">
+                                <div class="popular-badge">Most Popular</div>
+                                <input type="radio" id="3-months" name="subscription_type" value="3-months" required>
+                                <label for="3-months" class="subscription-label">
+                                    <div class="plan-header">
+                                        <h3>Standard Plan</h3>
+                                        <div class="price">$700</div>
+                                    </div>
+                                    <div class="plan-details">
+                                        <p>3 Months Access</p>
+                                        <ul>
+                                            <li><i class="fas fa-check"></i> Everything in Basic</li>
+                                            <li><i class="fas fa-check"></i> Group Classes</li>
+                                            <li><i class="fas fa-check"></i> Personal Training</li>
+                                            <li><i class="fas fa-check"></i> Nutrition Plan</li>
+                                        </ul>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="subscription-card">
+                                <input type="radio" id="1-year" name="subscription_type" value="1-year" required>
+                                <label for="1-year" class="subscription-label">
+                                    <div class="plan-header">
+                                        <h3>Premium Plan</h3>
+                                        <div class="price">$1200</div>
+                                    </div>
+                                    <div class="plan-details">
+                                        <p>1 Year Access</p>
+                                        <ul>
+                                            <li><i class="fas fa-check"></i> Everything in Standard</li>
+                                            <li><i class="fas fa-check"></i> Unlimited Classes</li>
+                                            <li><i class="fas fa-check"></i> Monthly PT Sessions</li>
+                                            <li><i class="fas fa-check"></i> Premium Equipment</li>
+                                            <li><i class="fas fa-check"></i> Guest Passes</li>
+                                        </ul>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <span class="error-message" id="subscriptionError"></span>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Join Sgym Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Portals Section -->
+    <section id="portals" class="portals-section">
+        <div class="container">
+            <h2>Access Your Account</h2>
+            <p class="section-subtitle">Choose your portal to access your account</p>
+            
+            <div class="portals-grid">
+                <div class="portal-card">
+                    <div class="portal-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Member Portal</h3>
+                    <p>Access your membership details, view subscription status, and upgrade your plan</p>
+                    <a href="/customer-login" class="portal-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Member Login
+                    </a>
+                </div>
+
+                <div class="portal-card">
+                    <div class="portal-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Employee Portal</h3>
+                    <p>Staff access to manage members, view reports, and handle daily operations</p>
+                    <a href="/employee-login" class="portal-btn">
+                        <i class="fas fa-briefcase"></i>
+                        Staff Login
+                    </a>
+                </div>
+
+                <div class="portal-card admin-card">
+                    <div class="portal-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Admin Portal</h3>
+                    <p>Complete system management, employee creation, and business analytics</p>
+                    <a href="/admin" class="portal-btn admin-btn">
+                        <i class="fas fa-shield-alt"></i>
+                        Admin Access
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>123 Fitness Street, Gym City, GC 12345</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-SGYM</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@sgym.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Mon-Fri: 5AM-11PM<br>Weekends: 6AM-10PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-check-circle"></i>
+                <h3>Welcome to Sgym!</h3>
+            </div>
+            <div class="modal-body">
+                <p id="successMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal()" class="modal-btn">
+                    <i class="fas fa-thumbs-up"></i>
+                    Start Training!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-dumbbell"></i> Sgym</h3>
+                    <p>Your premier fitness destination. Transform your body, elevate your life.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <p><a href="#registration">Join Now</a></p>
+                    <p><a href="#portals">Member Login</a></p>
+                    <p><a href="#contact">Contact Us</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Sgym</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sgym. All rights reserved. | Premium Fitness Experience</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Sgym</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>Sgym Admin</span>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-crown"></i>
+                    <span>Administrator</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+                <a href="#employees" class="nav-item">
+                    <i class="fas fa-user-tie"></i>
+                    Employees
+                </a>
+                <a href="#members" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    Members
+                </a>
+                <a href="#analytics" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    Analytics
+                </a>
+                <a href="#database" class="nav-item">
+                    <i class="fas fa-database"></i>
+                    Database
+                </a>
+                <a href="#email" class="nav-item">
+                    <i class="fas fa-envelope"></i>
+                    Email Settings
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>Sgym Admin Dashboard</h1>
+                <div class="header-actions">
+                    <div class="admin-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Admin Access</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card stats-card">
+                        <div class="card-header">
+                            <h3>Total Members</h3>
+                            <i class="fas fa-users card-icon"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="stat-number" id="totalMembers">0</div>
+                            <div class="stat-label">Active Members</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card stats-card">
+                        <div class="card-header">
+                            <h3>Total Employees</h3>
+                            <i class="fas fa-user-tie card-icon"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="stat-number" id="totalEmployees">0</div>
+                            <div class="stat-label">Staff Members</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card stats-card">
+                        <div class="card-header">
+                            <h3>Monthly Revenue</h3>
+                            <i class="fas fa-dollar-sign card-icon"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="stat-number" id="monthlyRevenue">$0</div>
+                            <div class="stat-label">This Month</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card stats-card">
+                        <div class="card-header">
+                            <h3>Expiring Soon</h3>
+                            <i class="fas fa-exclamation-triangle card-icon"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="stat-number" id="expiringSoon">0</div>
+                            <div class="stat-label">Next 7 Days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity-section">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-feed" id="activityFeed">
+                        <div class="activity-item">
+                            <i class="fas fa-info-circle"></i>
+                            <div class="activity-content">
+                                <div class="activity-text">System initialized</div>
+                                <div class="activity-date">Just now</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Employees Section -->
+            <section id="employees" class="content-section">
+                <div class="section-header">
+                    <h2>Employee Management</h2>
+                    <button onclick="showCreateEmployeeModal()" class="create-btn">
+                        <i class="fas fa-plus"></i>
+                        Create Employee
+                    </button>
+                </div>
+                
+                <div class="employees-list" id="employeesList">
+                    <div class="loading-message">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Loading employees...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Members Section -->
+            <section id="members" class="content-section">
+                <div class="section-header">
+                    <h2>Member Management</h2>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="memberSearch" placeholder="Search members...">
+                        </div>
+                        <button onclick="clearAllMembers()" class="delete-btn" style="margin-left: 10px;">
+                            <i class="fas fa-trash-alt"></i>
+                            Clear All Members
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="members-list" id="membersList">
+                    <div class="loading-message">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Loading members...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="content-section">
+                <div class="section-header">
+                    <h2>Business Analytics</h2>
+                    <p>Overview of gym performance and statistics</p>
+                </div>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Subscription Distribution</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>Chart visualization coming soon</p>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Revenue Trends</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Revenue analytics coming soon</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Database Section -->
+            <section id="database" class="content-section">
+                <div class="section-header">
+                    <h2>Database Viewer</h2>
+                    <div class="header-actions">
+                        <button onclick="loadDatabaseData()" class="refresh-btn">
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh Data
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="database-info">
+                    <div class="db-file-info">
+                        <i class="fas fa-database"></i>
+                        <span>Database: sgym_database.db</span>
+                    </div>
+                </div>
+                
+                <div class="database-tables" id="databaseTables">
+                    <div class="loading-message">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Loading database data...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Email Settings Section -->
+            <section id="email" class="content-section">
+                <div class="section-header">
+                    <h2>Email Configuration</h2>
+                    <p>Set up email notifications for customer registrations</p>
+                </div>
+                
+                <div class="email-config-container">
+                    <div class="config-card">
+                        <h3>Gmail SMTP Configuration</h3>
+                        <p class="config-description">Configure your Gmail account to send welcome emails and bills to customers automatically.</p>
+                        
+                        <form id="emailConfigForm">
+                            <div class="form-group">
+                                <label for="gymEmail">
+                                    <i class="fas fa-envelope"></i>
+                                    Your Gym's Gmail Address
+                                </label>
+                                <input type="email" id="gymEmail" name="email" placeholder="your-gym@gmail.com" required>
+                                <small>This will be the sender email address</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gymEmailPassword">
+                                    <i class="fas fa-key"></i>
+                                    Gmail App Password
+                                </label>
+                                <input type="password" id="gymEmailPassword" name="password" placeholder="Gmail App Password" required>
+                                <small>Not your regular password - you need to generate an App Password from Gmail</small>
+                            </div>
+                            
+                            <button type="submit" class="config-btn">
+                                <i class="fas fa-save"></i>
+                                Save & Test Configuration
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="config-card">
+                        <h3>Test Email System</h3>
+                        <p class="config-description">Send a test email to verify your configuration is working.</p>
+                        
+                        <form id="testEmailForm">
+                            <div class="form-group">
+                                <label for="testEmailAddress">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Test Email Address
+                                </label>
+                                <input type="email" id="testEmailAddress" name="testEmail" placeholder="test@example.com" required>
+                                <small>Enter an email address to receive a test welcome email</small>
+                            </div>
+                            
+                            <button type="submit" class="test-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                Send Test Email
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="config-card">
+                        <h3>How to Setup Gmail App Password</h3>
+                        <div class="setup-instructions">
+                            <ol>
+                                <li><strong>Enable 2-Factor Authentication</strong> on your Gmail account</li>
+                                <li>Go to <strong>Google Account Settings</strong> → Security</li>
+                                <li>Under "Signing in to Google", select <strong>App passwords</strong></li>
+                                <li>Select <strong>"Mail"</strong> and <strong>"Other (Custom name)"</strong></li>
+                                <li>Enter <strong>"Sgym Website"</strong> as the name</li>
+                                <li><strong>Copy the generated password</strong> and paste it above</li>
+                            </ol>
+                            <div class="warning-box">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <strong>Important:</strong> Use the App Password, not your regular Gmail password!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Create Employee Modal -->
+    <div id="createEmployeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Employee</h3>
+                <button onclick="closeCreateEmployeeModal()" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createEmployeeForm">
+                    <div class="form-group">
+                        <label for="employeeName">
+                            <i class="fas fa-user"></i>
+                            Full Name
+                        </label>
+                        <input type="text" id="employeeName" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="employeeEmail">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input type="email" id="employeeEmail" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="employeePassword">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input type="password" id="employeePassword" name="password" required minlength="6">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" onclick="closeCreateEmployeeModal()" class="cancel-btn">
+                    Cancel
+                </button>
+                <button type="submit" form="createEmployeeForm" class="create-employee-btn">
+                    <i class="fas fa-plus"></i>
+                    Create Employee
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-check-circle"></i>
+                <h3>Success!</h3>
+            </div>
+            <div class="modal-body">
+                <p id="successMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeSuccessModal()" class="modal-btn">
+                    <i class="fas fa-thumbs-up"></i>
+                    Great!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
